@@ -56,6 +56,9 @@ const { chromium } = require("playwright-core"),
       );
       console.log(name, "moving");
     }
+    await p.getByRole("button", { name: "Change wallpaper" }).click();
+    await p.getByRole("radio", { name: "System" }).click();
+    await p.keyboard.press("Escape");
     await p.emulateMedia({ reducedMotion: "reduce" });
     await p.locator(".breeze").waitFor({ state: "hidden" });
     assert.deepEqual(errors, []);

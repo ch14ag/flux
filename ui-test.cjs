@@ -50,6 +50,9 @@ const { chromium } = require("playwright-core"),
         document.querySelector(".editface .portrait"),
       ).content.includes("data:image"),
     );
+    await p.getByRole("button", { name: "Change wallpaper" }).click();
+    await p.getByRole("radio", { name: "System" }).click();
+    await p.keyboard.press("Escape");
     await p.emulateMedia({ reducedMotion: "reduce" });
     await p.locator(".breeze").waitFor({ state: "hidden" });
     await click("Create room");

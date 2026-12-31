@@ -707,6 +707,7 @@ html[data-motion="off"] {
   }
 }
 .motionSetting {
+  container-type: inline-size;
   display: grid;
   gap: 8px;
   padding: 0 2px 4px;
@@ -715,8 +716,9 @@ html[data-motion="off"] {
   font: 24px Ink;
   color: #fff1d4;
 }
-.motionSetting [role="radio"] {
-  min-width: 58px;
+.motionSetting .lg-segmented {
+  --lg-tab-width: calc(100cqi / 3);
+  width: 100%;
 }
 html[data-motion="off"] .portrait {
   animation: none;

@@ -5,7 +5,7 @@ import React, { useEffect, useRef } from "react";
 import { SegmentedControl } from "glisse";
 
 const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const preference = () => localStorage.fluxMotion || "system";
+const preference = () => localStorage.fluxMotion || "on";
 export function motionEnabled() {
   return (
     preference() === "on" || (preference() !== "off" && !systemMotion.matches)
@@ -30,9 +30,10 @@ export function MotionSetting() {
     <div className="motionSetting">
       <div className="row">
         <strong>Animations</strong>
-        <small>{motionEnabled() ? "Playing" : "Paused"}</small>
+        <small role="status">{motionEnabled() ? "Playing" : "Paused"}</small>
       </div>
       <SegmentedControl
+        size="lg"
         aria-label="Animations"
         items={["System", "On", "Off"].map((label) => ({
           label,
