@@ -1,0 +1,25 @@
+const {chromium}=require('playwright-core')
+;(async()=>{let b=await chromium.launch({channel:'chrome'});try{
+let p=await b.newPage({viewport:{width:1250,height:800}})
+p.on('pageerror',e=>console.log(e.message))
+p.setDefaultTimeout(4000)
+await p.goto('http://127.0.0.1:'+process.env.PORT+'/')
+await p.waitForTimeout(400);await p.screenshot({path:'../../work/avhome.png'});await p.locator('.hero .editface').click()
+for(let i=1;i<=2;i++){
+await p.getByLabel('Look '+i).click()
+await p.waitForTimeout(400)
+await p.screenshot({path:'../../work/av'+i+'.png'})
+let [dl]=await Promise.all([p.waitForEvent('download'),p.getByRole('button',{name:'Download avatar'}).click()])
+await dl.saveAs('../Flux-Winter-'+i+'.png')
+}
+await p.setViewportSize({width:375,height:730})
+await p.getByRole('button',{name:'Style',exact:true}).click()
+await p.waitForTimeout(400)
+await p.screenshot({path:'../../work/avphone.png'})
+await p.getByText('Save avatar').first().click()
+await p.getByText('Create room',{exact:true}).click()
+await p.getByRole('dialog').getByRole('button',{name:'Customize avatar'}).click()
+await p.locator('.studio').waitFor()
+console.log('Avatar export and mobile editor in create modal passed')
+}finally{await b.close()}})()
+

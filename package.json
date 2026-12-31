@@ -1,0 +1,44 @@
+{
+  "name": "flux",
+  "version": "5.0.0",
+  "description": "",
+  "main": "server.cjs",
+  "scripts": {
+    "test": "tsc && node verify.cjs",
+    "start": "node server.cjs",
+    "build": "esbuild src/main.tsx --bundle --minify --loader:.woff2=file --external:/twilight.jpg --external:/meadow.png --external:/horizon.svg --outfile=public/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource/caveat": "^6.0.2",
+    "@supabase/supabase-js": "^2.121.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "glisse": "^1.0.4",
+    "highlight.js": "^11.13.0",
+    "konva": "^10.14.0",
+    "lucide-react": "^1.97.0",
+    "multer": "^2.5.0",
+    "node-llama-cpp": "^3.22.5",
+    "pdfjs-dist": "^6.5.438",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-konva": "^19.3.2",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "tesseract.js": "^7.0.0",
+    "typescript": "^7.1.2",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

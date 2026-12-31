@@ -1,0 +1,368 @@
+.portrait {
+  image-rendering: pixelated;
+  object-fit: contain;
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: 0 0 0 1px #ffffff42;
+}
+.workspace .identity,
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px !important;
+}
+.identity > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+.editface {
+  position: relative;
+  padding: 0;
+  transition: transform 0.18s;
+}
+.editface:hover {
+  transform: scale(1.08);
+}
+.editface svg {
+  position: absolute;
+  bottom: -2px;
+  right: -4px;
+  padding: 3px;
+  background: #8367fb;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+}
+.studio {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: 20px;
+  max-width: 90vw;
+  width: 449px;
+  padding: 8px 0;
+}
+.portraitbox > .portrait {
+  width: 100%;
+  height: auto;
+  border-radius: 19px;
+}
+.portraitbox {
+  align-self: start;
+}
+.studio section {
+  max-height: max(175px, 100dvh - 210px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 4px;
+}
+.portraitbox > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 14px;
+}
+.portraitbox button {
+  padding: 0;
+}
+.portraitbox button img {
+  border-radius: 10px;
+}
+.portraitbox button:hover img {
+  outline: 2px solid #cfb6ff;
+}
+.avtabs,
+.options,
+.reactions,
+.peer,
+.compose,
+.chatlog > div,
+.calling,
+.showbar,
+.fx > div,
+.threads {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.avtabs {
+  border-bottom: 1px solid #fff2;
+  padding-bottom: 9px;
+  gap: 2px;
+}
+.avtabs button,
+.options button {
+  font-size: 13px;
+  padding: 7px 9px;
+  border-radius: 12px;
+  background: #ffffff0d;
+}
+.avtabs button[aria-pressed="true"],
+.options button[aria-pressed="true"] {
+  background: #7651d6;
+  color: white;
+}
+.options {
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.options small {
+  width: 100%;
+  color: #c1bbd6;
+  margin-bottom: 2px;
+}
+.options button[style] {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  padding: 0;
+  box-shadow: inset 0 0 0 1px #fff3;
+}
+.options button[style][aria-pressed="true"] {
+  outline: 2px solid #c6acff;
+  outline-offset: 2px;
+}
+.options button svg {
+  filter: drop-shadow(0 0 2px black);
+}
+.collab {
+  position: fixed;
+  right: 24px;
+  top: 93px;
+}
+.collab i {
+  position: absolute;
+  left: 2px;
+  top: -6px;
+  border-radius: 15px;
+  background: #f6517d;
+  font-size: 11px;
+  padding: 2px 5px;
+  pointer-events: none;
+}
+.collab .reactmenu {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  border-radius: 22px;
+  padding: 7px;
+}
+.reactions {
+  justify-content: space-between;
+  gap: 0;
+}
+.reactions button {
+  font-size: 19px;
+  padding: 4px;
+  transition: transform 0.15s;
+}
+.reactions button:hover {
+  transform: translateY(-4px) scale(1.25);
+}
+.peer {
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+}
+.peer > span,
+.compose > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.peer {
+  gap: 12px;
+}
+.chatlog,
+.versionlist {
+  max-height: 36dvh;
+  overflow: auto;
+  scrollbar-width: thin;
+  display: grid;
+  gap: 13px;
+  overflow-wrap: anywhere;
+}
+.chatlog > div {
+  align-items: start;
+  gap: 11px;
+}
+.chatlog p {
+  margin: 4px 0;
+  color: #e8e5f4;
+  white-space: pre-wrap;
+}
+.chatlog b {
+  font-size: 14px;
+}
+.versionlist small {
+  display: block;
+  margin-top: 4px;
+}
+.threads {
+  overflow: auto;
+  max-height: 75px;
+  flex-wrap: wrap;
+}
+.threads button {
+  font-size: 13px;
+  border: 1px solid #fff2;
+  border-radius: 14px;
+  padding: 6px;
+}
+.inkLive,
+.laser,
+.fx,
+.threadPin {
+  position: absolute;
+}
+.inkLive {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.laser {
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 3px #ff295b,
+    0 0 14px 7px #ff155c;
+  pointer-events: none;
+  border-radius: 50%;
+  background: #fff;
+}
+.threadPin {
+  border-radius: 20px;
+  background: #7f54eb;
+  color: white;
+  font-size: 12px;
+  padding: 6px 9px;
+  gap: 4px;
+  transform: translate(-50%, -50%);
+}
+.cursor b {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+}
+.fx {
+  pointer-events: none;
+  bottom: 20%;
+  right: 5%;
+}
+.fx > div {
+  padding: 5px 10px 5px 6px;
+  background: #242137ef;
+  border-radius: 23px;
+  animation: rise 2.35s ease forwards;
+}
+.fx strong {
+  font-size: 24px;
+}
+@keyframes rise {
+  from {
+    translate: 0 14px;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 -90px;
+    opacity: 0;
+  }
+}
+.tracking,
+.calling,
+.showbar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 13px;
+  border-radius: 26px;
+  max-width: 92vw;
+}
+.tracking {
+  top: 86px;
+}
+.calling {
+  top: 22px;
+}
+.calling svg {
+  width: 18px;
+  height: 18px;
+}
+.showbar {
+  bottom: 30px;
+  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+.presence button img {
+  margin-left: 4px;
+}
+.board.pointing,
+.pointing .object {
+  cursor: crosshair;
+}
+@media (max-width: 1000px) {
+  .collab {
+    right: 10px;
+    top: 74px;
+  }
+  .calling {
+    top: 125px;
+  }
+  .tracking {
+    top: 180px;
+  }
+}
+@media (max-width: 570px) {
+  .studio {
+    display: block;
+    width: min(75vw, 350px);
+  }
+  .portraitbox {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+  .portraitbox > .portrait {
+    width: min(43%, 23dvh);
+  }
+  .studio section {
+    max-height: max(135px, 100dvh - 330px);
+    padding-inline: 2px;
+  }
+  .portraitbox button img {
+    width: 30px;
+    height: 30px;
+  }
+  .portraitbox > div {
+    margin: 0;
+  }
+  .options {
+    margin-top: 9px;
+  }
+  .options button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .collab {
+    scale: 0.86;
+    transform-origin: right top;
+  }
+  .extras {
+    scale: 0.85;
+    transform-origin: left top;
+  }
+  .showbar {
+    font-size: 13px;
+    white-space: normal;
+  }
+  .identity .editface img {
+    width: 38px;
+    height: 38px;
+  }
+}

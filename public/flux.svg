@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 475 192">
+<defs><filter id="ink" x="-10%" y="-15%" width="120%" height="135%"><feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="4" seed="18" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#ink)" fill="#fff6df">
+<path d="M41 47L158 23 151 46Q114 48 88 55L85 89 135 78 131 94 83 103 79 162 56 168 63 106 47 111 44 96 65 92 68 58 37 67Z"/>
+<path d="M156 61L180 53Q168 111 171 140L226 123 222 145 147 161Z"/>
+<path d="M237 55L260 60Q238 143 270 134Q298 130 305 47L324 40Q316 134 275 150Q218 171 237 55Z"/>
+<path d="M341 48L365 54 381 88Q402 51 435 21L448 30Q418 58 390 106L418 148 397 157 376 120 339 166 324 154 367 103Z"/>
+<path d="M72 182Q215 141 368 177Q233 158 72 182Z"/>
+<path d="M202 8Q201 41 177 46Q200 47 205 74Q208 47 229 42Q202 39 202 8ZM28 110Q29 123 14 127Q26 127 30 144Q32 128 44 124Q32 124 28 110Z"/>
+<path fill="#ffbd67" d="M437 75Q436 103 413 107Q434 108 438 135Q440 111 462 105Q442 106 437 75ZM166 8L169 17 177 19 169 22 166 32 163 23 154 21 163 17Z"/>
+</g></svg>
