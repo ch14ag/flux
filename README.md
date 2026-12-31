@@ -1,5 +1,7 @@
 # Flux 5.0
 
+[Set up a public demo on Render and Supabase](HOSTING.md) · [Render Blueprint](render.yaml)
+
 Run with Node.js 24 and npm. Double-click Start-Flux.cmd on Windows or run `npm ci` and `npm start` in this directory. Open http://127.0.0.1:4321/. Keep the server running. Run `npm run build` after editing the React source. Run `npm test` with Chrome installed for isolated browser and expiry checks.
 
 ## Finding your way around
@@ -74,4 +76,4 @@ Drop files up to 25 MB each. Click to preview JPG, PNG, GIF, WebP, PDF and brows
 
 SQLite uses flux.sqlite in this folder. Keep it private. For optional Supabase storage, run supabase.sql in a fresh project and set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the server environment before starting. Never put the service credential in the frontend. Existing local boards are separate. The server manages access, Socket.IO and cleanup in both modes.
 
-This is a single-process local project. Supabase storage alone does not publish the app. Before exposing it publicly, add account authentication, upload quotas, malware scanning, rate limits and HTTPS with WebSocket support. Loopback links work on the same machine. Pulse integration is deferred.
+Run a single Flux process. Browser profiles use a 180-day device cookie and local storage to restore a display name and recent boards. Run `node device-test.cjs` with Chrome installed to check browser isolation and recovery across restarts. See [hosting and privacy notes](HOSTING.md) before sharing a public URL.

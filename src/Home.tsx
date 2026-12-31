@@ -1,3 +1,4 @@
+import { remember } from "./device";
 import {
   Breeze,
   scenes,
@@ -381,6 +382,12 @@ export function Home({
       icon={<UserRound />}
       aria-label="Your name"
       placeholder="Enter your name"
+      onBlur={() => {
+        if (name.trim() && name.trim() !== localStorage.fluxName) {
+          localStorage.fluxName = name.trim();
+          remember({ name: name.trim() });
+        }
+      }}
       maxLength={30}
       value={name}
       onValueChange={(s) => {
@@ -881,7 +888,10 @@ export function Home({
                 loading={busy}
                 onClick={() => {
                   if (dialog === "Profile") {
-                    if (save()) modal("");
+                    if (save()) {
+                      remember({ name: localStorage.fluxName });
+                      modal("");
+                    }
                   } else submit();
                 }}
               >

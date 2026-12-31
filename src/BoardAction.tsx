@@ -1,8 +1,10 @@
+import { remember } from "./device";
 import React, { useState } from "react";
 import { Button } from "glisse";
 import { accessHeaders } from "./Files";
 
 export function forget(keys: string[], id?: string) {
+  remember({ remove: keys });
   for (const field of ["fluxRooms", "fluxActivity"]) {
     localStorage[field] = JSON.stringify(
       JSON.parse(localStorage[field] || "[]").filter(

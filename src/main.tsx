@@ -143,7 +143,7 @@ async function create(
   if (!res.ok) throw Error("Could not create room");
   return (await res.json()).key;
 }
-const guest: string =
+let guest: string =
   localStorage.fluxName || "Guest " + Math.floor(100 + Math.random() * 900);
 window.onhashchange = () => location.reload();
 const headers = accessHeaders(key);
@@ -466,6 +466,10 @@ function App() {
       }
       document.title = r.name + " · Flux";
       log("Opened", r.name);
+      remember(
+        { visit: key, name: localStorage.fluxName || guest },
+        headers["X-Session"],
+      );
       let recent = JSON.parse(localStorage.fluxRooms || "[]");
       localStorage.fluxRooms = JSON.stringify(
         [
@@ -1629,6 +1633,7 @@ function App() {
                 variant="filled"
                 onClick={() => {
                   localStorage.fluxName = who.trim() || guest;
+                  remember({ name: localStorage.fluxName });
                   user(localStorage.fluxName);
                   sock.auth = {
                     pass: headers["X-Session"],
@@ -1842,5 +1847,9 @@ function Swatches({ value, set }: { value: string; set: (s: string) => void }) {
     </div>
   );
 }
-if (key && !invite) root.render(<App />);
-else root.render(<Home invite={invite} enter={go} />);
+import { remember, restoreDevice } from "./device";
+restoreDevice().then(() => {
+  guest = localStorage.fluxName || guest;
+  if (key && !invite) root.render(<App />);
+  else root.render(<Home invite={invite} enter={go} />);
+});

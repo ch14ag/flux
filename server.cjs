@@ -20,6 +20,8 @@ const cloud =
         { auth: { persistSession: false } },
       )
     : null;
+const hosted = env.FLUX_HOSTED === "1" || env.RENDER === "true";
+if (hosted && !cloud) throw Error("Hosted Flux requires Supabase storage");
 let db;
 if (Boolean(env.SUPABASE_URL) !== Boolean(env.SUPABASE_SERVICE_ROLE_KEY))
   throw Error("Set both Supabase environment variables");
@@ -42,7 +44,21 @@ async function save(r) {
       .run(r.id, JSON.stringify(r));
   return checked(cloud.from("flux_rooms").upsert({ id: r.id, data: r }));
 }
-async function store(key, buf) {
+// Both file uploads and file copies run inside serial().
+async function store(key, buf, room) {
+  if (hosted) {
+    let total = 0;
+    for (const r of rooms.values()) {
+      let bytes = 0;
+      for (const item of r.items)
+        if (item.file && !item.sample) bytes += item.size || 0;
+      if (r === room && bytes + buf.length > 100 * 1024 ** 2)
+        throw Error("Board storage full");
+      total += bytes;
+    }
+    if (total + buf.length > 700 * 1024 ** 2)
+      throw Error("Workspace storage full");
+  }
   if (cloud) return checked(bucket.upload(key, buf));
   db.prepare("INSERT INTO files VALUES(?,?)").run(key, buf);
 }
@@ -167,7 +183,32 @@ function starter() {
   }));
 }
 app.use(express.static("public"), express.json({ limit: "40kb" }));
+app.get("/healthz", (_, res) => res.sendStatus(200));
+
+if (hosted) {
+  // One server-wide budget for the free demo, including anonymous traffic.
+  const limits = new Map();
+  for (const [path, limit] of [
+    ["/api/rooms", 30],
+    ["/api/files", 20],
+    ["/api/device", 600],
+  ]) {
+    app.post(path, (req, res, next) => {
+      let bucket = limits.get(path);
+      if (!bucket || bucket.until <= Date.now()) {
+        bucket = { until: Date.now() + 60000, count: 0 };
+        limits.set(path, bucket);
+      }
+      if (++bucket.count > limit)
+        return res.set("Retry-After", "60").sendStatus(429);
+      next();
+    });
+  }
+}
+require("./profiles.cjs")({ app, cloud, checked, db, access, secure: hosted });
 app.post("/api/rooms", async (req, res) => {
+  if (hosted && rooms.size >= 500)
+    return res.status(503).send("Room limit reached");
   let { name, temporary, example } = req.body,
     r = {
       id: id(),
@@ -287,7 +328,7 @@ app.post(
     await serial(async () => {
       if (!sharing.allowed(req, req.get("X-Session")))
         throw Error("Access changed");
-      await store(x.file, f.buffer);
+      await store(x.file, f.buffer, req.r);
       try {
         await change(req.r, x);
       } catch (e) {
@@ -388,7 +429,7 @@ io.on("connection", (s) => {
           x: coord(v.x),
           y: coord(v.y),
         };
-        if (!copy.sample) await store(copy.file, await read(source.file));
+        if (!copy.sample) await store(copy.file, await read(source.file), r);
         try {
           await change(r, copy);
         } catch (e) {
@@ -462,6 +503,10 @@ io.on("connection", (s) => {
     let r = cloud ? row.data : JSON.parse(row.data);
     rooms.set(r.id, r);
   }
+  if (cloud)
+    await checked(
+      cloud.from("flux_profiles").delete().lt("expires", Date.now()),
+    );
   await purge();
   setInterval(() => serial(purge).catch(() => {}), 5000);
   server.listen(env.PORT || 4321, env.HOST || "127.0.0.1", () => {
