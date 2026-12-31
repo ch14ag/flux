@@ -12,18 +12,30 @@ const sharing = require("./sharing.cjs");
 const collab = require("./collab.cjs");
 const rooms = new Map(),
   env = process.env;
+const startup = require("./startup.cjs");
+const projectUrl = env.SUPABASE_URL?.trim().replace(
+  /\/(rest|auth|storage)\/v1\/?$/,
+  "",
+);
+const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+if (serviceKey?.startsWith("sb_publishable_"))
+  throw Error(
+    "Flux startup: use a backend Supabase secret key, not a publishable key.",
+  );
+if (projectUrl && !/^https?:\/\/[^/?#@\s]+\/?$/i.test(projectUrl))
+  throw Error(
+    "Flux startup: SUPABASE_URL must be the project URL from Connect.",
+  );
 const cloud =
-  env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY
-    ? require("@supabase/supabase-js").createClient(
-        env.SUPABASE_URL,
-        env.SUPABASE_SERVICE_ROLE_KEY,
-        { auth: { persistSession: false } },
-      )
+  projectUrl && serviceKey
+    ? require("@supabase/supabase-js").createClient(projectUrl, serviceKey, {
+        auth: { persistSession: false },
+      })
     : null;
 const hosted = env.FLUX_HOSTED === "1" || env.RENDER === "true";
 if (hosted && !cloud) throw Error("Hosted Flux requires Supabase storage");
 let db;
-if (Boolean(env.SUPABASE_URL) !== Boolean(env.SUPABASE_SERVICE_ROLE_KEY))
+if (Boolean(projectUrl) !== Boolean(serviceKey))
   throw Error("Set both Supabase environment variables");
 if (!cloud) {
   db = new (require("node:sqlite").DatabaseSync)(env.FLUX_DB || "flux.sqlite");
@@ -488,7 +500,7 @@ io.on("connection", (s) => {
   let rows = [];
   if (cloud) {
     for (let start = 0; ; start += 500) {
-      const page = await checked(
+      const page = await startup.query("loading flux_rooms", () =>
         cloud
           .from("flux_rooms")
           .select("data")
@@ -504,7 +516,7 @@ io.on("connection", (s) => {
     rooms.set(r.id, r);
   }
   if (cloud)
-    await checked(
+    await startup.query("cleaning flux_profiles", () =>
       cloud.from("flux_profiles").delete().lt("expires", Date.now()),
     );
   await purge();
@@ -517,4 +529,11 @@ io.on("connection", (s) => {
     }
     console.log("Flux ready");
   });
-})();
+})().catch((error) => {
+  console.error(
+    error?.message?.startsWith("Flux startup:")
+      ? error.message
+      : "Flux startup failed during initialization. " + startup.describe(error),
+  );
+  process.exit(1);
+});
