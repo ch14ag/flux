@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Flux · Shared canvas</title>
+    <meta name="description" content="Create a shared canvas, draw together and exchange files in real time.">
+    <link rel="canonical" href="https://flux-5jya.onrender.com/">
+    <script>
+      // Forward invite fragments only. Never use visitor input as a destination.
+      const app = new URL("https://flux-5jya.onrender.com/");
+      if (/^#[a-f0-9]{52}$/.test(location.hash)) app.hash = location.hash;
+      location.replace(app.href);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0;url=https://flux-5jya.onrender.com/"></noscript>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #102445; font: 1.2rem system-ui; }
+      a { color: #ffda98; text-underline-offset: .25em; }
+    </style>
+  </head>
+  <body><a href="https://flux-5jya.onrender.com/">Open Flux</a></body>
+</html>

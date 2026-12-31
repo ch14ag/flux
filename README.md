@@ -1,5 +1,11 @@
 # Flux 5.0
 
+[Open Flux](https://ch14ag.github.io/flux/)
+
+Draw together, share files and leave notes on a live canvas. Create a room and send an invitation to a friend, or reopen a saved board from My boards.
+
+The GitHub Pages link forwards to [the live Render app](https://flux-5jya.onrender.com/), where Flux keeps your browser profile and room history.
+
 [Set up a public demo on Render and Supabase](HOSTING.md) · [Render Blueprint](render.yaml)
 
 Run with Node.js 24 and npm. Double-click Start-Flux.cmd on Windows or run `npm ci` and `npm start` in this directory. Open http://127.0.0.1:4321/. Keep the server running. Run `npm run build` after editing the React source. Run `npm test` with Chrome installed for isolated browser and expiry checks.
