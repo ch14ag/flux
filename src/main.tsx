@@ -327,7 +327,7 @@ function App() {
     [editing, edit] = useState<Item>(),
     [message, say] = useState(""),
     [color, tint] = useState(colors[2]),
-    [link, choose] = useState("view"),
+    [link, choose] = useState("edit"),
     [name, rename] = useState(""),
     [temp, toggle] = useState(false),
     [who, user] = useState(guest),

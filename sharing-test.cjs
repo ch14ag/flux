@@ -15,6 +15,8 @@ module.exports = async function (b, base) {
   await p.getByLabel("Room password").fill("room-test-123");
   await click(p, "Create board");
   await click(p, "Share");
+  assert.equal(await p.getByLabel("Link permission").inputValue(), "edit");
+  await p.getByLabel("Link permission").selectOption("view");
   await click(p, "QR invite");
   await p.locator(".inviteQR svg").waitFor();
   let url = await p.getByLabel("Invitation link").inputValue();

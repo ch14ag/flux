@@ -12,6 +12,8 @@ Run with Node.js 24 and npm. Double-click Start-Flux.cmd on Windows or run `npm 
 
 ## Finding your way around
 
+Share defaults to **Can edit** for board owners. Choose **Can view** before copying a read-only link or showing the QR code. Your choice stays selected until you reload or leave the board. Previously shared links keep their permissions.
+
 Choose Create room or Join room on the illustrated title screen. My boards opens the library, where you can change the layout, find favourites and manage folders. Templates scrolls to the starter boards. Click the Flux logo to return to the title screen. The picture button in the upper right changes the wallpaper on this device. Board backgrounds are independent.
 
 The drawing rail sits on the left on larger screens and along the bottom on compact screens. Ctrl K opens search on Home and commands in a room. Wallpaper animations start On. Choose System to follow your device’s reduced motion preference or Off to pause them. Flux remembers the choice in this browser.

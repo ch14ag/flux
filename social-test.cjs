@@ -28,7 +28,7 @@ module.exports = async function social(b, base) {
   await click(a, "Brainstorm");
   await click(a, "Create board");
   await click(a, "Share");
-  await a.getByLabel("Link permission").selectOption("edit");
+  assert.equal(await a.getByLabel("Link permission").inputValue(), "edit");
   let url = await a.getByLabel("Invitation link").inputValue();
   await esc(a);
   await p.goto(url);

@@ -12,6 +12,7 @@ const { chromium } = require("playwright-core");
     await click(p, "Create room");
     await click(p, "Create board");
     await click(p, "Share");
+    await p.getByLabel("Link permission").selectOption("view");
     await g.goto(await p.getByLabel("Invitation link").inputValue());
     await g.getByRole("dialog").getByLabel("Your name").fill("Reader");
     await click(g, "Enter room");
