@@ -4,6 +4,22 @@ module.exports = async function social(b, base) {
     p = await b.newPage();
   for (let t of [a, p]) {
     t.setDefaultTimeout(6500);
+    await t.addInitScript(() => {
+      const Native = window.RTCPeerConnection;
+      window.RTCPeerConnection = class extends Native {
+        constructor(config) {
+          super(config);
+          window.testVoice = this;
+        }
+      };
+      const AudioElement = window.Audio;
+      window.Audio = class extends AudioElement {
+        constructor() {
+          super();
+          window.testPlayer = this;
+        }
+      };
+    });
     t.on("pageerror", (e) => console.log("Error", e.message));
   }
   const click = (page, name) =>
@@ -28,6 +44,7 @@ module.exports = async function social(b, base) {
   await click(a, "Brainstorm");
   await click(a, "Create board");
   await click(a, "Share");
+  assert.equal(await a.getByLabel("Flux AI").count(), 0);
   assert.equal(await a.getByLabel("Link permission").inputValue(), "edit");
   let url = await a.getByLabel("Invitation link").inputValue();
   await esc(a);
@@ -119,12 +136,25 @@ module.exports = async function social(b, base) {
   }
   await a.getByText("1 connected peers").waitFor({ timeout: 12000 });
   await p.getByText("1 connected peers").waitFor();
+  const audible = (page) => page.waitForFunction(async () => {
+    const pc = window.testVoice;
+    if (!pc || pc.connectionState !== "connected" || window.testPlayer?.paused !== false) return false;
+    const stats = await pc.getStats();
+    return [...stats.values()].some(s => s.type === "inbound-rtp" &&
+      s.kind === "audio" && s.packetsReceived > 5 && s.totalAudioEnergy > 0);
+  }, null, {timeout:12000});
+  await Promise.all([audible(a), audible(p)]);
+  const micEnabled = () => a.evaluate(() => window.testVoice.getSenders()[0].track.enabled);
   await click(a, "Mute microphone");
+  assert.equal(await micEnabled(), false);
   await click(a, "Unmute microphone");
+  assert.equal(await micEnabled(), true);
   await a.getByRole("dialog").getByText("Leave voice").click();
   await p.getByText("0 connected peers").waitFor();
+  await click(a, "Join voice");
+  await Promise.all([audible(a), audible(p)]);
   console.log(
-    "PASS two simulated microphones, WebRTC connected, mute, unmute, leave",
+    "PASS bidirectional audio, playback, mute, unmute, leave and rejoin with simulated microphones",
   );
   await p.close();
   await a.close();

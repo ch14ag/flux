@@ -30,16 +30,6 @@ Click the board name in the top left and choose **End board** → **End for ever
 
 On Home or Recent, click the trash icon beside a board. Owners can permanently delete the board and its uploads. Guests can remove the shortcut from their own device. Downloaded copies are unaffected.
 
-## Flux AI
-
-Open Flux AI at the top of a board. On a new computer run Setup-AI.cmd or `node setup-model.cjs` once to download and verify the [Qwen2.5 0.5B Instruct Q4_K_M model](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) (491 MB, curl required). The model runs on the Flux host CPU, handles one request at a time, and unloads after three idle minutes. No AI service key is needed. Other devices send prompts, selected text and relevant PDF excerpts to the Flux host, so use a trusted host and network. The host processes drafts without adding them to shared room history. Review generated text for mistakes before adding it.
-
-- Flowchart generates a sequence of connected cards. You can also type Draft → Review → Publish without installing the model.
-- Summarize uses board text and optionally chat and comments, up to 6,000 characters.
-- Ask PDF searches selectable text and includes up to four matching page excerpts. Check the answer against the excerpts. Scanned pages need separate OCR.
-- Handwriting reads pen strokes or an image with browser-based English OCR. Select just the lettering for best results. Cursive and elaborate sketches may be misread.
-- Organize uses shared words, type or colour to arrange up to 100 movable objects. Preview the result and apply it, then use Ctrl Z to undo.
-
 ## Sharing files
 
 Open Files to see the total size of current room files and the breakdown by file type. Choose the folder icon to create a shared folder. Select a folder before uploading, or move an existing file with its three-dot menu. Search matches filenames. Download ZIP includes the displayed files, or just the checked files when there is a selection. Folders are preserved and duplicate names are numbered. Keep ZIP selections small enough for your browser's memory.
@@ -58,7 +48,7 @@ Click the portrait next to Your name or choose People → Customize avatar insid
 
 The collaboration toolbar below Share offers chat, reactions, laser pointer, voice, version history and slides. Everyone with a link can chat and comment, including viewers. Select an object and choose Comment or Room chat → Comment on selection. The room keeps up to 300 messages and comments combined. Follow another participant from People. Click the canvas to stop following.
 
-Voice only starts when you choose Join voice and grant browser permission. Use the microphone to mute or the phone to leave. Audio uses direct WebRTC peer connections without TURN relays. Localhost and HTTPS support microphone access. Remote users behind restrictive networks may need a relay. Audio is not recorded by Flux.
+Choose Join voice and allow microphone access on each device. Use HTTPS for remote access or localhost on the host computer. The plain HTTP Wi-Fi invite supports the board, but browsers block microphone access there. Choose Play incoming audio if your browser pauses playback. Leaving voice stops the microphone. Flux does not record audio. See [voice hosting](HOSTING.md#voice-chat) for STUN and TURN settings.
 
 Editors can save named versions and restore snapshots. Flux keeps the 12 latest snapshots, including automatic snapshots taken before an edit when at least two minutes have elapsed since the previous snapshot. Restore keeps current files and locked objects and clears undo stacks. Deleted files cannot be recovered. Frame a section with pan and zoom, then choose Slides → Add current view. Save up to 40 live views and use arrow keys to present. Others can follow your viewport from People. Escape ends the presentation.
 

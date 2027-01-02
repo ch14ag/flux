@@ -13,8 +13,6 @@ services:
         value: "0.0.0.0"
       - key: FLUX_HOSTED
         value: "1"
-      - key: NODE_LLAMA_CPP_SKIP_DOWNLOAD
-        value: "true"
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY

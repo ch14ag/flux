@@ -38,4 +38,15 @@ This is anonymous browser access. Anyone sharing that browser profile may reopen
 - [Render Free](https://render.com/docs/free) sleeps after 15 minutes without inbound traffic. The first visit can take about a minute. Its 750 free instance hours per month are shared across the workspace. Local disk is temporary. Hosted Flux refuses to start without cloud storage.
 - [Supabase Free](https://supabase.com/pricing) includes 500 MB database space and 1 GB file storage. Projects can pause after a week of inactivity. Resume a paused project in Supabase before restarting Render.
 - The hosted demo caps active rooms at 500, live uploads at 100 MiB per board and 700 MiB across the server, and individual files at 25 MiB. Creation, upload and profile request limits are shared across visitors. These limits do not guarantee free usage. Monitor storage, traffic, compute and build quotas in both dashboards. Avoid enabling paid overages.
-- Intended for small demos. Public anonymous uploads are untrusted. There is no malware scanning, verified identity or moderation. Avoid sensitive work and add abuse controls before a broad launch. The optional local AI model is excluded from this deployment. Voice connections may fail on restrictive networks without a TURN relay.
+- Intended for small demos. Public anonymous uploads are untrusted. There is no malware scanning, verified identity or moderation. Avoid sensitive work and add abuse controls before a broad launch. Voice connections may fail on restrictive networks without a TURN relay.
+
+## Voice chat
+
+Use an HTTPS invitation for calls between devices. Flux uses Google's public STUN service for connection discovery by default. Set FLUX_STUN_URLS to a comma-separated list of STUN URLs to use your own service, or an empty string for local candidates only.
+
+For networks that block direct calls, use a TURN server configured for time-limited shared-secret credentials. Set both variables in the server environment and restart Flux.
+
+- FLUX_TURN_URLS can include UDP and TLS endpoints, for example `turn:relay.example.org:3478?transport=udp,turns:relay.example.org:443?transport=tcp`. Replace these examples with your relay addresses.
+- FLUX_TURN_SECRET is the matching server-side shared secret. Flux issues a one-hour credential per socket on request. Keep the shared secret out of client code and source control.
+
+Set relay quotas before enabling TURN on a public instance. Anyone who can join a board can request temporary credentials. Test from two separate networks and verify audio in both directions.

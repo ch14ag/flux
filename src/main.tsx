@@ -50,8 +50,6 @@ import {
   Copy,
 } from "lucide-react";
 import "./style.css";
-import { Assistant } from "./Assistant";
-import { Sparkles } from "lucide-react";
 import { Home } from "./Home";
 import { BoardAction, forget } from "./BoardAction";
 import "./studio.css";
@@ -305,11 +303,6 @@ const actions = [
 ] as const;
 let last = 0;
 function App() {
-  const [aiPdf, setAiPdf] = useState("");
-  function assist(pdf = "") {
-    setAiPdf(pdf);
-    open("Flux AI");
-  }
   const [folder, chooseFolder] = useState("*"),
     [minutes, timerExpiry] = useState("0"),
     [transfer, progress] = useState({ name: "", n: 0 }),
@@ -1207,16 +1200,6 @@ function App() {
               </Button>
             </div>
           </header>
-          <div className="aiEntry">
-            <Button
-              aria-label="Flux AI"
-              icon={<Sparkles />}
-              size="lg"
-              onClick={() => assist()}
-            >
-              <span>Flux AI</span>
-            </Button>
-          </div>
           <div className="extras">
             <Toolbar
               aria-label="Workspace tools"
@@ -1451,26 +1434,6 @@ function App() {
       >
         <div className="content" key={panel} data-panel={panel}>
           {social.body}
-          {panel === "Flux AI" && (
-            <Assistant
-              items={items}
-              selection={selectedItems}
-              messages={social.messages}
-              headers={headers}
-              fileUrl={urlFor}
-              uid={uid}
-              can={can}
-              pdf={aiPdf}
-              apply={(next) => {
-                if (!can) return;
-                next.forEach((x) => commit(x));
-                open("");
-                mode("select");
-                fit(next);
-                toast("Board updated · Ctrl Z to undo");
-              }}
-            />
-          )}
           {panel === "Commands" && (
             <Commands
               list={[
@@ -1487,7 +1450,6 @@ function App() {
                       ] as [string, () => void],
                   ),
                 ["Go home", home],
-                ["Flux AI", () => assist()],
                 [
                   "Fit board",
                   () => {
@@ -1756,14 +1718,6 @@ function App() {
               <div className="preview">
                 <Media item={editing} />
               </div>
-              {editing.mime === "application/pdf" && (
-                <Button
-                  icon={<Sparkles />}
-                  onClick={() => assist(editing.file)}
-                >
-                  Ask this PDF
-                </Button>
-              )}
               <div className="row">
                 <FileInfo x={editing} />
               </div>

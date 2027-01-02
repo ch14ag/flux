@@ -448,8 +448,7 @@ export function useSocial({
     body = (
       <>
         <small>
-          Voice uses your microphone while connected. Audio is sent directly to
-          others in voice.
+          Only people who join voice can hear you. Leave to stop your microphone.
         </small>
         {voiceError && <small role="alert">{voiceError}</small>}
         {roster}
@@ -459,6 +458,11 @@ export function useSocial({
         {voice.active ? (
           <>
             <span>{voice.connected} connected peers</span>
+            {!voice.connected && !voiceError && (
+              <small>{peers.some(p => p.id !== sock.id && p.voice)
+                ? "Connecting audio…"
+                : "Waiting for someone else to join voice."}</small>
+            )}
             <Button onClick={voice.toggle}>
               {voice.muted ? "Unmute microphone" : "Mute microphone"}
             </Button>

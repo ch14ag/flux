@@ -63,19 +63,6 @@ body button {
   vertical-align: middle;
   margin-left: 10px;
 }
-.aiEntry {
-  --lg-glass: #153956dc;
-  --lg-edge: #d3c0ff78;
-}
-.aiEntry button {
-  color: #eee5ff;
-  box-shadow: 0 3px 25px #976bff38;
-  border: 1px solid #c6b0ff57;
-  font-weight: 650;
-}
-.aiEntry svg {
-  color: #dcc7ff;
-}
 .tools,
 .history,
 .collab,
@@ -171,8 +158,7 @@ body button {
 .peer,
 .versionlist > div,
 .chatlog > div,
-.fileRow,
-.aiOption {
+.fileRow {
   background: linear-gradient(110deg, #8ac9fa12, #7fbfff08);
   border: 1px solid #cdcaff1a;
   padding: 12px;
@@ -182,7 +168,6 @@ body button {
 }
 .content[data-panel="Boards"] > .row:hover,
 .cmds button:hover,
-.aiOption:hover,
 .fileRow:hover {
   background: #ab92ff23;
   border-color: #cfbfff55;
@@ -190,10 +175,6 @@ body button {
 .content[data-panel="Boards"] > .row small {
   margin-left: auto;
 }
-.assistant {
-  gap: 10px;
-}
-.aiCover,
 .usage {
   background:
     linear-gradient(95deg, #0c243cf0 5%, #102944bb 48%, #130e3512),
@@ -211,21 +192,6 @@ body button {
   border-radius: 13px;
   padding: 7px;
   flex-wrap: wrap;
-}
-.aiOption i {
-  background: color-mix(in srgb, currentColor 13%, transparent);
-}
-.aiOption {
-  gap: 14px;
-}
-.aiOption small {
-  font-size: 0.82rem;
-}
-.aiHeading button {
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  background: #fff1;
 }
 .papers button {
   background-position: 80% center !important;
@@ -337,15 +303,6 @@ body .context,
   --lg-fill: #326795;
   color: white;
 }
-.aiEntry button {
-  font: 22px Ink;
-  color: #ffdead;
-  background: #143654;
-  border-color: #ffd99666;
-}
-.aiEntry svg {
-  color: #ffc467;
-}
 .tools {
   position: fixed;
   bottom: max(12px, env(safe-area-inset-bottom));
@@ -375,8 +332,6 @@ body .context,
   box-shadow: none;
 }
 .empty strong,
-.aiCover p,
-.aiHeading,
 .usage b,
 .noFiles strong {
   font: 30px/1.1 Ink;
@@ -403,15 +358,11 @@ body .context,
   width: 100%;
   aspect-ratio: 2;
 }
-.aiOption,
 .peer,
 .chatlog > div,
 .fileRow,
 .cmds button {
   border-radius: 8px;
-}
-.aiOption i {
-  border-radius: 50%;
 }
 .avtabs {
   background: #0e243b;
@@ -482,20 +433,12 @@ body .context,
   .content[data-panel="Boards"] > button:nth-child(-n + 4) {
     min-height: 44px;
   }
-  .aiCover,
   .usage {
     padding: 12px;
   }
   .fileRow {
     padding: 5px;
     gap: 4px;
-  }
-  .aiOption {
-    padding: 8px;
-    gap: 8px;
-  }
-  .aiOption i {
-    padding: 7px;
   }
   .tools {
     gap: 1px;
@@ -521,7 +464,6 @@ body .context,
 }
 @media (prefers-reduced-motion: no-preference) {
   .content,
-  .assistant,
   .scenes {
     animation: appear 0.22s ease-out;
   }
@@ -680,8 +622,7 @@ body {
       transform: translateY(9px);
     }
   }
-  .content[data-panel],
-  .content .assistant {
+  .content[data-panel] {
     animation: menuIn 0.25s cubic-bezier(0.22, 0.75, 0.28, 1);
   }
   @keyframes menuIn {

@@ -11,8 +11,6 @@ const base = "http://127.0.0.1:" + (process.env.PORT || 4321) + "/";
     ],
   });
   try {
-    if (require("node:fs").existsSync("models/flux.gguf"))
-      await require("./ai-test.cjs")(b, base);
     await require("./board-test.cjs")(b, base);
     await require("./sharing-test.cjs")(b, base);
     await require("./social-test.cjs")(b, base);

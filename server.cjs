@@ -10,6 +10,7 @@ const { randomUUID: id, randomBytes } = require("crypto"),
 const token = () => randomBytes(26).toString("hex");
 const sharing = require("./sharing.cjs");
 const collab = require("./collab.cjs");
+const voiceServers = require("./voice-servers.cjs");
 const rooms = new Map(),
   env = process.env;
 const startup = require("./startup.cjs");
@@ -265,7 +266,6 @@ app.post("/api/board/:action", async (req, res) => {
     res.json({ links, id: r.id });
   });
 });
-require("./ai.cjs")(app);
 app.get("/api/preview", (req, res) =>
   res.json({
     name: req.r.name,
@@ -374,6 +374,10 @@ io.use((s, next) => {
 io.on("connection", (s) => {
   let { r, role } = s.data;
   s.join(r.id);
+  s.on("voice-config", (reply) => {
+    if (typeof reply === "function" && !expired(r))
+      reply(voiceServers(process.env, s.id));
+  });
   s.emit("ready", {
     id: r.id,
     name: r.name,
